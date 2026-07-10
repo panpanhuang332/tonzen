@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>從取貨倉庫到社區信任中心｜童人知團購互動教學網站</title>
+<meta name="description" content="以杜拉克管理思想診斷社區團購「童人知」疫後轉型的互動教學網站——事業理論、關鍵五問、計畫性放棄、非顧客觀點與 BCG 矩陣，為高中生設計。">
+<style>
+/* ============ 色彩與主題 ============ */
+:root {
+  --page: #f9f9f7;
+  --surface: #fcfcfb;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #898781;
+  --grid: #e1e0d9;
+  --baseline: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.10);
+  --series-1: #2a78d6; /* 母嬰＋日常雜貨 */
+  --series-2: #1baf7a; /* 在地精選＋D2C */
+  --series-3: #eda100; /* 量販代購／3C */
+  --series-4: #008300; /* 生鮮・照護・社區服務 */
+  --good: #0ca30c;
+  --good-text: #006300;
+  --critical: #d03b3b;
+  --accent: #2a78d6;
+  --accent-soft: rgba(42, 120, 214, 0.10);
+  --card-shadow: 0 1px 3px rgba(11, 11, 11, 0.06), 0 6px 18px rgba(11, 11, 11, 0.05);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0d0d0d;
+    --surface: #1a1a19;
+    --ink: #ffffff;
+    --ink-2: #c3c2b7;
+    --muted: #898781;
+    --grid: #2c2c2a;
+    --baseline: #383835;
+    --border: rgba(255, 255, 255, 0.10);
+    --series-1: #3987e5;
+    --series-2: #199e70;
+    --series-3: #c98500;
+    --series-4: #008300;
+    --good: #0ca30c;
+    --good-text: #0ca30c;
+    --critical: #d03b3b;
+    --accent: #3987e5;
+    --accent-soft: rgba(57, 135, 229, 0.16);
+    --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 6px 18px rgba(0, 0, 0, 0.35);
+  }
+}
+:root[data-theme="light"] {
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e;
+  --muted: #898781; --grid: #e1e0d9; --baseline: #c3c2b7; --border: rgba(11,11,11,0.10);
+  --series-1: #2a78d6; --series-2: #1baf7a; --series-3: #eda100; --series-4: #008300;
+  --good: #0ca30c; --good-text: #006300; --critical: #d03b3b;
+  --accent: #2a78d6; --accent-soft: rgba(42,120,214,0.10);
+  --card-shadow: 0 1px 3px rgba(11,11,11,0.06), 0 6px 18px rgba(11,11,11,0.05);
+}
+:root[data-theme="dark"] {
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7;
+  --muted: #898781; --grid: #2c2c2a; --baseline: #383835; --border: rgba(255,255,255,0.10);
+  --series-1: #3987e5; --series-2: #199e70; --series-3: #c98500; --series-4: #008300;
+  --good: #0ca30c; --good-text: #0ca30c; --critical: #d03b3b;
+  --accent: #3987e5; --accent-soft: rgba(57,135,229,0.16);
+  --card-shadow: 0 1px 3px rgba(0,0,0,0.4), 0 6px 18px rgba(0,0,0,0.35);
+}
+
+/* ============ 基礎 ============ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.75;
+  font-size: 16.5px;
+  -webkit-font-smoothing: antialiased;
+}
+main { max-width: 900px; margin: 0 auto; padding: 0 20px 80px; }
+section { padding-top: 64px; }
+h1, h2, h3, h4 { line-height: 1.35; }
+p { margin: 0.7em 0; color: var(--ink-2); }
+strong { color: var(--ink); }
+a { color: var(--accent); }
+
+.kicker {
+  display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: 0.14em;
+  color: var(--accent); background: var(--accent-soft);
+  padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;
+}
+h2.sec-title { font-size: 28px; margin-bottom: 6px; }
+.sec-lead { color: var(--ink-2); max-width: 720px; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 20px 22px; box-shadow: var(--card-shadow);
+}
+
+/* ============ 頂欄與進度 ============ */
+#topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+#progress { height: 3px; background: var(--accent); width: 0%; transition: width 0.1s linear; }
+.topbar-inner {
+  max-width: 900px; margin: 0 auto; padding: 8px 20px;
+  display: flex; align-items: center; gap: 12px;
+}
+.brand { font-weight: 800; font-size: 15px; white-space: nowrap; }
+nav.toc { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; flex: 1; }
+nav.toc::-webkit-scrollbar { display: none; }
+nav.toc a {
+  white-space: nowrap; text-decoration: none; color: var(--ink-2);
+  font-size: 13.5px; padding: 5px 10px; border-radius: 8px;
+}
+nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+#themeBtn {
+  border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+  border-radius: 8px; padding: 4px 10px; cursor: pointer; font-size: 14px; flex-shrink: 0;
+}
+
+/* ============ Hero ============ */
+#hero { padding: 72px 0 20px; text-align: left; }
+#hero h1 { font-size: clamp(28px, 5vw, 44px); letter-spacing: 0.01em; }
+#hero .sub { font-size: clamp(16px, 2.4vw, 20px); color: var(--ink-2); margin-top: 10px; max-width: 680px; }
+.hero-quote {
+  margin: 28px 0 8px; padding: 22px 26px; border-left: 4px solid var(--accent);
+  background: var(--surface); border-radius: 0 14px 14px 0; box-shadow: var(--card-shadow);
+}
+.hero-quote .q { font-size: clamp(19px, 3vw, 25px); font-weight: 700; color: var(--ink); }
+.hero-quote .who { color: var(--muted); font-size: 14px; margin-top: 8px; }
+.hero-facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.hero-facts span {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
+  padding: 6px 14px; font-size: 14px; color: var(--ink-2);
+}
+.learn-map { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 26px; }
+.learn-map .card { padding: 16px 18px; }
+.learn-map .emoji { font-size: 26px; }
+.learn-map h4 { font-size: 15.5px; margin: 6px 0 2px; }
+.learn-map p { font-size: 13.5px; margin: 0; color: var(--muted); }
+
+/* ============ 名詞解釋 ============ */
+.term {
+  border-bottom: 2px dotted var(--accent); cursor: help; position: relative;
+  color: var(--ink); font-weight: 600;
+}
+.term::after {
+  content: attr(data-tip);
+  position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%);
+  width: max-content; max-width: 260px; background: var(--ink); color: var(--page);
+  font-size: 13px; font-weight: 400; line-height: 1.6; padding: 8px 12px; border-radius: 8px;
+  opacity: 0; pointer-events: none; transition: opacity 0.15s; z-index: 30;
+  white-space: normal;
+}
+.term:hover::after, .term:focus-visible::after, .term.open::after { opacity: 1; }
+
+/* ============ 翻牌卡 ============ */
+.flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 20px 0; }
+.flip { perspective: 900px; cursor: pointer; min-height: 190px; border: none; background: none; padding: 0; text-align: left; font: inherit; }
+.flip-inner {
+  position: relative; width: 100%; height: 100%; min-height: 190px;
+  transition: transform 0.5s; transform-style: preserve-3d;
+}
+.flip.flipped .flip-inner { transform: rotateY(180deg); }
+.flip-face {
+  position: absolute; inset: 0; backface-visibility: hidden; border-radius: 14px;
+  padding: 18px 20px; border: 1px solid var(--border); box-shadow: var(--card-shadow);
+  display: flex; flex-direction: column; justify-content: flex-start; gap: 6px;
+}
+.flip-front { background: var(--surface); }
+.flip-back { background: var(--accent-soft); transform: rotateY(180deg); }
+.flip-face .emoji { font-size: 28px; }
+.flip-face h4 { font-size: 16.5px; color: var(--ink); }
+.flip-face p { font-size: 14px; margin: 0; color: var(--ink-2); }
+.flip-hint { margin-top: auto; font-size: 12.5px; color: var(--muted); }
+
+/* ============ 時間軸 ============ */
+.timeline { margin: 24px 0 4px; padding-left: 26px; border-left: 2px solid var(--grid); }
+.tl-item { position: relative; padding: 0 0 22px 18px; }
+.tl-item::before {
+  content: ""; position: absolute; left: -33px; top: 6px; width: 12px; height: 12px;
+  border-radius: 50%; background: var(--accent); border: 3px solid var(--page);
+}
+.tl-item .when { font-size: 13px; font-weight: 800; color: var(--accent); letter-spacing: 0.05em; }
+.tl-item h4 { font-size: 16px; margin: 2px 0; }
+.tl-item p { font-size: 14.5px; margin: 0; }
+
+/* ============ Stat tiles ============ */
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 20px 0; }
+.stat { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; box-shadow: var(--card-shadow); }
+.stat .label { font-size: 13.5px; color: var(--muted); }
+.stat .value { font-size: 30px; font-weight: 650; color: var(--ink); line-height: 1.2; margin-top: 4px; }
+.stat .delta { font-size: 13.5px; margin-top: 4px; color: var(--good-text); font-weight: 600; }
+.stat .delta.down { color: var(--critical); }
+
+/* ============ 聊天室 ============ */
+.chat { max-width: 640px; margin: 22px auto; display: flex; flex-direction: column; gap: 14px; }
+.chat-date { text-align: center; font-size: 13px; color: var(--muted); }
+.msg { display: flex; gap: 10px; align-items: flex-end; }
+.msg .avatar {
+  width: 40px; height: 40px; border-radius: 50%; background: var(--accent-soft);
+  display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
+  border: 1px solid var(--border);
+}
+.msg .bubble-wrap { max-width: 78%; }
+.msg .name { font-size: 12.5px; color: var(--muted); margin: 0 0 3px 4px; }
+.msg .bubble {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px 16px 16px 4px;
+  padding: 10px 14px; font-size: 15px; color: var(--ink); box-shadow: var(--card-shadow);
+}
+.msg.right { flex-direction: row-reverse; }
+.msg.right .bubble { background: var(--accent-soft); border-radius: 16px 16px 4px 16px; }
+.msg.right .name { text-align: right; margin: 0 4px 3px 0; }
+.msg .bubble em { font-style: normal; font-weight: 700; color: var(--accent); }
+
+/* ============ Tabs（四大挑戰） ============ */
+.tabs { margin-top: 22px; }
+.tab-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.tab-btns button {
+  font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
+  border-radius: 999px; padding: 8px 16px;
+}
+.tab-btns button[aria-selected="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.tab-panel { margin-top: 14px; }
+.tab-panel[hidden] { display: none; }
+.quote-mini {
+  border-left: 3px solid var(--baseline); padding: 4px 14px; margin: 12px 0;
+  color: var(--ink-2); font-size: 14.5px; background: var(--accent-soft); border-radius: 0 10px 10px 0;
+}
+
+/* ============ 圖表 ============ */
+.fig { margin: 26px 0; }
+.fig .fig-title { font-weight: 800; font-size: 17px; }
+.fig .fig-sub { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 8px 0 12px; font-size: 13.5px; color: var(--ink-2); }
+.legend .key { display: inline-flex; align-items: center; gap: 6px; }
+.legend .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.barchart { display: flex; flex-direction: column; gap: 14px; margin-top: 6px; }
+.bar-row { cursor: default; }
+.bar-row .bar-name { font-size: 14px; color: var(--ink); font-weight: 600; margin-bottom: 4px; display: flex; align-items: center; gap: 7px; }
+.bar-row .sw { width: 11px; height: 11px; border-radius: 3px; flex-shrink: 0; }
+.bar-track { display: flex; align-items: center; gap: 8px; }
+.bar-fill { height: 20px; border-radius: 0 4px 4px 0; min-width: 3px; transition: width 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.bar-val { font-size: 14px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.chart-svg { width: 100%; height: auto; display: block; }
+.chart-svg text { font-family: inherit; }
+.tooltip {
+  position: fixed; z-index: 60; pointer-events: none; opacity: 0; transition: opacity 0.12s;
+  background: var(--ink); color: var(--page); border-radius: 10px; padding: 10px 13px;
+  font-size: 13px; line-height: 1.6; max-width: 260px; box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+}
+.tooltip.show { opacity: 1; }
+.tooltip .t-title { font-weight: 800; margin-bottom: 3px; }
+details.tableview { margin-top: 12px; }
+details.tableview summary { cursor: pointer; font-size: 14px; color: var(--accent); font-weight: 600; }
+table.data {
+  width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px;
+  background: var(--surface);
+}
+table.data th, table.data td { border: 1px solid var(--grid); padding: 8px 10px; text-align: left; }
+table.data th { background: var(--accent-soft); color: var(--ink); font-size: 13.5px; }
+table.data td { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.think-box {
+  margin-top: 18px; padding: 16px 20px; border-radius: 14px;
+  background: var(--accent-soft); border: 1px dashed var(--accent); font-size: 15px; color: var(--ink);
+}
+.think-box .tb-label { font-weight: 800; color: var(--accent); font-size: 14px; }
+
+/* ============ 事業理論三卡 ============ */
+.theory-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 22px 0; }
+.theory-card { text-align: left; font: inherit; cursor: pointer; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; box-shadow: var(--card-shadow); }
+.theory-card .tc-tag { font-size: 12.5px; font-weight: 800; letter-spacing: 0.1em; color: var(--accent); }
+.theory-card h4 { font-size: 17px; margin: 4px 0 8px; }
+.theory-card .was { font-size: 14px; color: var(--ink-2); }
+.theory-card .verdict { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--grid); font-size: 14px; color: var(--ink-2); }
+.theory-card .verdict .v-head { font-weight: 800; font-size: 15px; color: var(--ink); }
+.theory-card.revealed .verdict { display: block; }
+.theory-card .tap { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+.theory-card.revealed .tap { display: none; }
+
+/* ============ 關鍵五問 stepper ============ */
+.stepper { margin-top: 22px; }
+.step-dots { display: flex; gap: 8px; justify-content: center; margin-bottom: 16px; }
+.step-dots button {
+  width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border);
+  background: var(--surface); color: var(--ink-2); font: inherit; font-weight: 800; cursor: pointer;
+}
+.step-dots button[aria-current="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.step-card { min-height: 300px; display: flex; flex-direction: column; }
+.step-card .q-big { font-size: clamp(20px, 3.4vw, 26px); font-weight: 800; color: var(--ink); }
+.step-card .q-plain { color: var(--ink-2); margin-top: 6px; font-size: 15.5px; }
+.step-card .reveal-area { margin-top: 16px; }
+.reveal-btn {
+  font: inherit; font-weight: 700; font-size: 15px; cursor: pointer;
+  background: var(--accent); color: #fff; border: none; border-radius: 10px; padding: 10px 18px;
+}
+.reveal-content { margin-top: 14px; padding: 14px 18px; border-radius: 12px; background: var(--accent-soft); font-size: 15px; color: var(--ink); }
+.reveal-content[hidden] { display: none; }
+.step-nav { display: flex; justify-content: space-between; margin-top: auto; padding-top: 18px; }
+.step-nav button {
+  font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+  border-radius: 10px; padding: 8px 16px;
+}
+.step-nav button:disabled { opacity: 0.35; cursor: default; }
+
+/* ============ 你來當顧問 ============ */
+.consult-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin: 22px 0; }
+.consult-card { border-top: 5px solid var(--grid); }
+.consult-card .cc-stats { display: flex; gap: 14px; font-size: 13px; color: var(--muted); margin: 6px 0 12px; font-variant-numeric: tabular-nums; }
+.consult-card .cc-stats b { color: var(--ink); font-size: 15px; display: block; }
+.strategy-opts { display: grid; gap: 7px; }
+.strategy-opts button {
+  font: inherit; font-size: 13.8px; text-align: left; cursor: pointer;
+  border: 1px solid var(--border); background: var(--page); color: var(--ink-2);
+  border-radius: 9px; padding: 8px 12px;
+}
+.strategy-opts button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); font-weight: 700; }
+.consult-verdict { margin-top: 12px; font-size: 14px; border-radius: 10px; padding: 10px 14px; display: none; }
+.consult-verdict.show { display: block; }
+.consult-verdict.ok { background: rgba(12, 163, 12, 0.12); color: var(--ink); }
+.consult-verdict.no { background: rgba(208, 59, 59, 0.12); color: var(--ink); }
+.consult-actions { text-align: center; margin: 10px 0 4px; }
+.consult-result { text-align: center; font-size: 17px; font-weight: 800; margin-top: 14px; }
+
+/* ============ 據點對比 ============ */
+.versus { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 22px 0; }
+@media (max-width: 640px) { .versus { grid-template-columns: 1fr; } }
+.versus .card h4 { font-size: 17px; margin-bottom: 8px; }
+.versus ul { padding-left: 20px; font-size: 14.5px; color: var(--ink-2); }
+.versus li { margin: 5px 0; }
+.versus .lose { border-top: 5px solid var(--baseline); }
+.versus .win { border-top: 5px solid var(--accent); }
+
+/* ============ 轉型路徑 ============ */
+.path-flow { display: flex; gap: 8px; overflow-x: auto; padding: 18px 4px; align-items: stretch; }
+.path-node {
+  flex: 1 0 150px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 14px; box-shadow: var(--card-shadow); position: relative; min-width: 150px;
+}
+.path-node .pn-step { font-size: 11.5px; font-weight: 800; color: var(--accent); letter-spacing: 0.08em; }
+.path-node h5 { font-size: 14.5px; margin: 3px 0; }
+.path-node p { font-size: 12.5px; margin: 0; color: var(--muted); }
+.path-arrow { align-self: center; color: var(--muted); font-size: 18px; flex-shrink: 0; }
+
+/* ============ 命題卡 ============ */
+.prop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 22px 0; }
+.prop-card .pc-no { font-size: 12.5px; font-weight: 800; color: var(--accent); letter-spacing: 0.1em; }
+.prop-card h4 { font-size: 17px; margin: 4px 0 6px; }
+.prop-card p { font-size: 14px; margin: 0; }
+
+/* ============ 測驗 ============ */
+.quiz-item { margin-bottom: 18px; }
+.quiz-item .q-no { font-size: 13px; font-weight: 800; color: var(--accent); }
+.quiz-item h4 { font-size: 16.5px; margin: 4px 0 10px; }
+.quiz-opts { display: grid; gap: 8px; }
+.quiz-opts button {
+  font: inherit; font-size: 14.5px; text-align: left; cursor: pointer;
+  border: 1px solid var(--border); background: var(--page); color: var(--ink);
+  border-radius: 10px; padding: 10px 14px;
+}
+.quiz-opts button:hover:not(:disabled) { border-color: var(--accent); }
+.quiz-opts button:disabled { cursor: default; }
+.quiz-opts button.correct { border-color: var(--good); background: rgba(12,163,12,0.12); font-weight: 700; }
+.quiz-opts button.wrong { border-color: var(--critical); background: rgba(208,59,59,0.12); }
+.quiz-expl { margin-top: 10px; font-size: 14px; padding: 10px 14px; border-radius: 10px; background: var(--accent-soft); color: var(--ink); display: none; }
+.quiz-expl.show { display: block; }
+.quiz-score { text-align: center; padding: 22px; display: none; }
+.quiz-score.show { display: block; }
+.quiz-score .score-num { font-size: 46px; font-weight: 650; color: var(--ink); }
+.quiz-score p { font-size: 16px; }
+.quiz-score button {
+  font: inherit; font-weight: 700; cursor: pointer; margin-top: 10px;
+  background: var(--accent); color: #fff; border: none; border-radius: 10px; padding: 10px 20px;
+}
+
+/* ============ 延伸討論／頁尾 ============ */
+.discussion ol { padding-left: 22px; color: var(--ink-2); font-size: 15px; }
+.discussion li { margin: 8px 0; }
+footer {
+  border-top: 1px solid var(--border); margin-top: 60px; padding: 30px 20px 50px;
+  font-size: 13px; color: var(--muted); line-height: 1.8;
+}
+footer .foot-inner { max-width: 900px; margin: 0 auto; }
+footer p { color: var(--muted); font-size: 13px; }
+
+/* ============ 進場動畫 ============ */
+.rise { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.rise.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .rise { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  <div class="topbar-inner">
+    <span class="brand">🏪 童人知個案教室</span>
+    <nav class="toc" aria-label="章節導覽">
+      <a href="#hero">開場</a>
+      <a href="#ch1">認識團購</a>
+      <a href="#ch2">危機浮現</a>
+      <a href="#ch3">數據探索</a>
+      <a href="#ch4">杜拉克工具箱</a>
+      <a href="#ch5">你來當顧問</a>
+      <a href="#ch6">結論</a>
+      <a href="#quiz">小測驗</a>
+    </nav>
+    <button id="themeBtn" title="切換深淺色" aria-label="切換深淺色主題">🌗</button>
+  </div>
+  <div id="progress" aria-hidden="true"></div>
+</div>
+
+<main>
+
+<!-- ============================ HERO ============================ -->
+<section id="hero">
+  <span class="kicker">互動教學個案｜管理學 × 生活</span>
+  <h1>從取貨倉庫到<br>社區信任中心</h1>
+  <p class="sub">一間彰化的社區團購公司，疫情期間生意火熱，疫情後卻悄悄踩到成長天花板。
+  這個網站帶你跟著管理學大師<strong>彼得・杜拉克（Peter F. Drucker）</strong>的思考工具，
+  一步步診斷「童人知」團購該怎麼轉型。</p>
+
+  <div class="hero-quote rise">
+    <div class="q">「多花一點錢，買的是時間，買的是自由。」</div>
+    <div class="who">—— 一位不再向團購下單的鄰里顧客。這句話，讓整間公司開始重新思考自己是誰。</div>
+  </div>
+
+  <div class="hero-facts">
+    <span>📍 彰化田中・員林・彰化市</span>
+    <span>🗓️ 2020 年疫情中創立</span>
+    <span>👥 約 40 位團購主</span>
+    <span>🍼 母嬰用品起家</span>
+  </div>
+
+  <div class="learn-map">
+    <div class="card rise"><div class="emoji">🧭</div><h4>事業理論</h4><p>每間成功的公司，背後都有一組「假設」。假設過期了，公司就危險了。</p></div>
+    <div class="card rise"><div class="emoji">❓</div><h4>關鍵五問</h4><p>五個簡單卻最難回答的問題，幫組織找回方向。</p></div>
+    <div class="card rise"><div class="emoji">✂️</div><h4>計畫性放棄</h4><p>轉型不是「多做什麼」，而是先決定「不做什麼」。</p></div>
+    <div class="card rise"><div class="emoji">👻</div><h4>非顧客</h4><p>那些「不買你東西的人」，往往最早告訴你市場變了。</p></div>
+  </div>
+</section>
+
+<!-- ============================ CH1 認識團購 ============================ -->
+<section id="ch1">
+  <span class="kicker">第一章</span>
+  <h2 class="sec-title">認識「童人知」：社區團購是什麼？</h2>
+  <p class="sec-lead">想像班上有位同學統一幫大家訂手搖飲——人多、量大，一杯還能便宜五塊，
+  下課再到他座位領。<strong>社區團購就是放大版的「訂飲料同學」</strong>：
+  「團購主」在 Facebook 社團或 LINE 群組開團，街坊鄰居下單，再到店面取貨付款。</p>
+
+  <p>「童人知」的生意，靠三個相互扣連的端點運轉。<strong>點擊卡片翻面</strong>，看看白話解釋：</p>
+
+  <div class="flip-grid">
+    <button class="flip rise" aria-label="流量端卡片，點擊翻面">
+      <div class="flip-inner">
+        <div class="flip-face flip-front">
+          <div class="emoji">📣</div>
+          <h4>流量端：S2B2C</h4>
+          <p>總部（S）選品、管供應鏈；約 40 位團購主（B）各自經營在地社團；接觸終端消費者（C）。</p>
+          <div class="flip-hint">👆 點我看白話版</div>
+        </div>
+        <div class="flip-face flip-back">
+          <h4>白話版 🗣️</h4>
+          <p>公司負責找好貨，40 位「訂飲料同學」各自在自己的社區揪團。客人不是公司的，是<strong>跟著團購主</strong>的。</p>
+          <div class="flip-hint">👆 點我翻回去</div>
+        </div>
+      </div>
+    </button>
+    <button class="flip rise" aria-label="物流端卡片，點擊翻面">
+      <div class="flip-inner">
+        <div class="flip-face flip-front">
+          <div class="emoji">📦</div>
+          <h4>物流端：O2O</h4>
+          <p>線上（Online）下單、線下（Offline）到店取貨——省掉宅配運費，也創造店內順手加購的機會。</p>
+          <div class="flip-hint">👆 點我看白話版</div>
+        </div>
+        <div class="flip-face flip-back">
+          <h4>白話版 🗣️</h4>
+          <p>網路上訂、走路去拿。運費省了，客人進店還可能「順便再買一包」。這叫省下<span class="term" tabindex="0" data-tip="商品送到消費者手上的最後一段路程，通常是物流中最貴、最麻煩的一段。">最後一哩路</span>的成本。</p>
+          <div class="flip-hint">👆 點我翻回去</div>
+        </div>
+      </div>
+    </button>
+    <button class="flip rise" aria-label="信任端卡片，點擊翻面">
+      <div class="flip-inner">
+        <div class="flip-face flip-front">
+          <div class="emoji">🤝</div>
+          <h4>信任端：肉身背書</h4>
+          <p>在重視鄰里關係的地方，團購主用自己的信用掛保證；「下訂—貨到通知—取貨付款」的循環累積了信任資產。</p>
+          <div class="flip-hint">👆 點我看白話版</div>
+        </div>
+        <div class="flip-face flip-back">
+          <h4>白話版 🗣️</h4>
+          <p>「這是阿緯推薦的，不會雷。」——這種街坊信任，電商平台<strong>用錢也很難買到</strong>。它是童人知最珍貴的資產。</p>
+          <div class="flip-hint">👆 點我翻回去</div>
+        </div>
+      </div>
+    </button>
+  </div>
+
+  <h3 style="margin-top:34px; font-size:20px;">🕰️ 童人知的故事線</h3>
+  <div class="timeline">
+    <div class="tl-item rise">
+      <div class="when">2020 年 8 月</div>
+      <h4>疫情中誕生</h4>
+      <p>從彰化田中的母嬰團購起家，正式登記營業。疫情期間大家不敢逛街，「線上下單、線下取貨」剛好戳中需求，特定品項營收穩定成長。</p>
+    </div>
+    <div class="tl-item rise">
+      <div class="when">疫情期間 → 現在</div>
+      <h4>擴張到約 40 個據點</h4>
+      <p>在田中、員林、彰化市累積在地會員，約 40 位團購主各自經營自己的社團與店面。</p>
+    </div>
+    <div class="tl-item rise">
+      <div class="when">2026 年 2 月 21 日（大年初五）</div>
+      <h4>一場改變方向的茶敘 🍵</h4>
+      <p>團購長「童總」邀集創業夥伴泡茶聊天，寒暄卻漸漸變成一場「公司還能不能活下去」的討論……（下一章繼續）</p>
+    </div>
+  </div>
+
+  <div class="card rise" style="margin-top:26px;">
+    <h4 style="font-size:17px;">🧬 童人知「原本的成功方程式」</h4>
+    <p style="font-size:15px;">疫情期間，這三個信念環環相扣、非常管用：</p>
+    <p style="font-size:15px;">
+      <strong>① 對環境的假設</strong>：在地消費者最在乎「便宜」和「離家近」。<br>
+      <strong>② 對使命的假設</strong>：用「低價預購、集體議價」幫在地家庭省錢。<br>
+      <strong>③ 對核心能力的假設</strong>：靠社群信任、在地關係、以及「線上下單＋熟客回購」的營運循環。
+    </p>
+    <p style="font-size:14px; color:var(--muted);">記住這三句話——第四章我們會發現，其中一句已經悄悄「過期」了。</p>
+  </div>
+</section>
+
+<!-- ============================ CH2 危機浮現 ============================ -->
+<section id="ch2">
+  <span class="kicker">第二章</span>
+  <h2 class="sec-title">危機浮現：大年初五的策略茶敘</h2>
+  <p class="sec-lead">疫情結束後，世界變了。先看三個宏觀數字（經濟部統計處，2026）：</p>
+
+  <div class="stat-row">
+    <div class="stat rise">
+      <div class="label">2026年3月 全台零售業營業額</div>
+      <div class="value">4,056 億</div>
+      <div class="delta">▲ 年增 3.2%</div>
+    </div>
+    <div class="stat rise">
+      <div class="label">2026年第一季 網路銷售額</div>
+      <div class="value">1,725 億</div>
+      <div class="delta">▲ 年增 10.5%</div>
+    </div>
+    <div class="stat rise">
+      <div class="label">網路銷售佔整體零售比重</div>
+      <div class="value">14.1%</div>
+      <div class="delta">▲ 較去年同季 +1.1 個百分點</div>
+    </div>
+  </div>
+
+  <p>翻譯成人話：<strong>整體零售慢慢長，但網購長得特別快</strong>；實體店面的價值，
+  正從「陳列商品」轉向「經營會員」和「取貨服務據點」。
+  連鎖超市推出 App 下單約一小時到貨的即時取貨、電商平台開無人取貨店、量販會員店主打低價囤貨——
+  夾在中間的社區團購，優勢正在被重新定義。</p>
+
+  <p>回到那場茶敘。以下對話依個案情境改編成聊天室形式（人物皆為化名）：</p>
+
+  <div class="chat" role="log" aria-label="茶敘對話重現">
+    <div class="chat-date">—— 2026年2月21日（大年初五）・童總家茶桌 ——</div>
+    <div class="msg rise">
+      <div class="avatar">🧢</div>
+      <div class="bubble-wrap">
+        <div class="name">童小緯（三民店團購主）</div>
+        <div class="bubble">最近附近超市過年主打「即時取貨」，App 下單大概一小時就到貨，門市櫃檯也能直接訂。住得遠一點的會員，越來越沒理由跟我下單了……</div>
+      </div>
+    </div>
+    <div class="msg rise">
+      <div class="avatar">🧢</div>
+      <div class="bubble-wrap">
+        <div class="name">童小緯（三民店團購主）</div>
+        <div class="bubble">有個常來店裡的熟客，改去超市即時取貨了。她跟我說：<em>「多花一點錢，買的是時間，買的是自由。」</em></div>
+      </div>
+    </div>
+    <div class="msg rise">
+      <div class="avatar">🌻</div>
+      <div class="bubble-wrap">
+        <div class="name">楊團購主（彰南店）</div>
+        <div class="bubble">我更擔心另一群人——隔壁新大樓的住戶，對我們的店招<em>視而不見</em>。不進店、不加社團，連好奇一下都沒有。他們到底在意什麼？我完全不知道。</div>
+      </div>
+    </div>
+    <div class="msg rise">
+      <div class="avatar">👨‍🔧</div>
+      <div class="bubble-wrap">
+        <div class="name">陳團爸</div>
+        <div class="bubble">要自己組裝的家具、衣架那種商品不要再賣了啦！客人裝不起來就退貨，處理起來超花時間，根本不划算。</div>
+      </div>
+    </div>
+    <div class="msg rise">
+      <div class="avatar">👩‍🍳</div>
+      <div class="bubble-wrap">
+        <div class="name">廖團媽</div>
+        <div class="bubble">我倒覺得每天的推播檔數應該<em>更多</em>！會員上線的時候，要讓他們看到最多的熱銷百貨和在地食材才對呀。</div>
+      </div>
+    </div>
+    <div class="msg right rise">
+      <div class="avatar">🫖</div>
+      <div class="bubble-wrap">
+        <div class="name">童總（團購長）</div>
+        <div class="bubble">大家先停一下。我想問兩個問題——<em>會員向我們買的，到底是什麼？</em>還有，<em>那些走過、路過卻不選我們的人，為什麼不選？</em></div>
+      </div>
+    </div>
+  </div>
+
+  <p>童總的兩個問題，正是整個個案的核心。把茶敘攤開的煩惱整理一下，童人知面臨<strong>四大挑戰</strong>——點選分頁逐一了解：</p>
+
+  <div class="tabs">
+    <div class="tab-btns" role="tablist" aria-label="四大挑戰">
+      <button role="tab" aria-selected="true" aria-controls="tabp1" id="tab1">🚚 ① 通路擠壓</button>
+      <button role="tab" aria-selected="false" aria-controls="tabp2" id="tab2">👻 ② 非顧客盲視</button>
+      <button role="tab" aria-selected="false" aria-controls="tabp3" id="tab3">🛒 ③ 什麼都賣的代價</button>
+      <button role="tab" aria-selected="false" aria-controls="tabp4" id="tab4">📉 ④ 數字亮紅燈</button>
+    </div>
+
+    <div class="tab-panel card" id="tabp1" role="tabpanel" aria-labelledby="tab1">
+      <h4 style="font-size:17px;">「便利」的定義被改寫了</h4>
+      <p style="font-size:15px;">過去團購的賣點是「線上便宜＋到店取貨」。但當超市能一小時到貨、電商取貨店越開越多，
+      顧客衡量便利的標準，已經從「<strong>便不便宜、近不近</strong>」變成「<strong>快不快、我能不能自由安排時間</strong>」。</p>
+      <div class="quote-mini">💬「多花一點錢，買的是時間，買的是自由。」——這不是一句普通抱怨，而是<strong>整個市場價值觀改變的訊號</strong>。競爭的維度，已經從「價格與地利」擴展到「時間成本」。</div>
+    </div>
+
+    <div class="tab-panel card" id="tabp2" role="tabpanel" aria-labelledby="tab2" hidden>
+      <h4 style="font-size:17px;">看不見「不買的人」，才是深層危機</h4>
+      <p style="font-size:15px;">會員流失看得見；<span class="term" tabindex="0" data-tip="杜拉克的概念：市場上沒有向你購買的那群人。他們通常遠多於你的顧客，而市場質變的早期訊號往往先出現在他們身上。">非顧客</span>的沉默看不見。
+      新大樓住戶連好奇都沒有；一群大學生說出了他們「不下單」的理由：</p>
+      <div class="quote-mini">🎓「取貨點離我太遠，來回反而更花錢。」<br>🎓「平日晚餐家人會煮，只有假日有空採買——偏偏團購主假日休息。」<br>🎓「我選取貨點只看一件事：順不順路。」</div>
+      <p style="font-size:15px;">童人知對<strong>老會員</strong>瞭若指掌，對「<strong>為什麼有人不選我們</strong>」卻幾乎一無所知。
+      杜拉克提醒：產業質變的早期訊號，往往先出現在人數更多的非顧客身上。只在老會員圈裡循環的信任，會跟著老會員一起變老。</p>
+    </div>
+
+    <div class="tab-panel card" id="tabp3" role="tabpanel" aria-labelledby="tab3" hidden>
+      <h4 style="font-size:17px;">商品「求全」，反而失焦</h4>
+      <p style="font-size:15px;">什麼都賣，代價慢慢浮現：要組裝的家具常被退貨，售後成本高；
+      量販代購（幫會員去大賣場代買）超花人力，
+      <span class="term" tabindex="0" data-tip="毛利率＝（售價－進貨成本）÷售價。毛利率3%表示賣100元只賺3元毛利，還沒扣人力、店租等費用。">毛利率</span>卻只有 3%。</p>
+      <p style="font-size:15px;">團隊裡出現兩派聲音——陳團爸主張「砍掉麻煩商品」，廖團媽主張「檔數開更多」。
+      兩種說法都有道理，卻暴露了真正的問題：<strong>公司缺少一套「該上架什麼、該放棄什麼」的一致準則</strong>。
+      更兩難的是：代購雖然不賺錢，卻是部分忠實會員進店的理由——砍，怕得罪熟客；不砍，人力永遠被綁住。</p>
+    </div>
+
+    <div class="tab-panel card" id="tabp4" role="tabpanel" aria-labelledby="tab4" hidden>
+      <h4 style="font-size:17px;">營運數字發出的警訊</h4>
+      <p style="font-size:15px;">三民店的月平均<span class="term" tabindex="0" data-tip="客單價＝營收÷交易筆數，也就是平均每位客人每次消費的金額。">客單價</span>從約 1,000 元掉到不足 800 元；
+      <span class="term" tabindex="0" data-tip="回購率：曾購買的顧客中，再次回來購買的比例。回購率高代表熟客黏著度高。">回購率</span>還撐得住，但全靠老會員；<strong>新會員成長率趨近於零</strong>。</p>
+      <p style="font-size:15px;">同時，團隊為了每天多檔推播、人工接單對帳、代購理貨，長期過勞。
+      營收動能變慢、獲利被稀釋、人力被低價值的重複工作綁住——
+      「粗放成長」的老方法，可能已經到了效益的天花板。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CH3 數據探索 ============================ -->
+<section id="ch3">
+  <span class="kicker">第三章</span>
+  <h2 class="sec-title">數據會說話：四類生意的體檢報告</h2>
+  <p class="sec-lead">為了幫助討論，個案整理了一份品類體檢表（<strong>教學化設計數據</strong>，非真實營運數字）。
+  童人知的生意可以分成四大類——把滑鼠移到（或點擊）圖上的每一類，看看它們的健康狀況。</p>
+
+  <div class="legend" id="catLegend" aria-hidden="false"></div>
+
+  <div class="card fig rise">
+    <div class="fig-title">誰貢獻最多營收？</div>
+    <div class="fig-sub">各品類營收佔比（%）——長條越長，佔公司收入越大</div>
+    <div class="barchart" id="barchart"></div>
+    <details class="tableview">
+      <summary>📋 用表格看完整數據</summary>
+      <table class="data">
+        <thead><tr><th>品類</th><th>營收佔比</th><th>年度成長率</th><th>毛利率</th></tr></thead>
+        <tbody id="dataTableBody"></tbody>
+      </table>
+    </details>
+  </div>
+
+  <div class="card fig rise">
+    <div class="fig-title">誰在成長？誰在賺錢？</div>
+    <div class="fig-sub">橫軸＝年度成長率，縱軸＝毛利率，泡泡大小＝營收佔比。把滑鼠移到泡泡上查看細節。</div>
+    <div id="scatter"></div>
+    <details class="tableview">
+      <summary>📋 用表格看完整數據</summary>
+      <table class="data">
+        <thead><tr><th>品類</th><th>營收佔比</th><th>年度成長率</th><th>毛利率</th></tr></thead>
+        <tbody id="dataTableBody2"></tbody>
+      </table>
+    </details>
+  </div>
+
+  <div class="think-box rise">
+    <span class="tb-label">🤔 先想一想</span><br>
+    看完兩張圖，如果你是童總：<strong>右上角</strong>那些「又成長、又賺錢」的小生意，和<strong>左下角</strong>那個「衰退中、幾乎不賺錢」卻佔了 20% 營收的生意——你會把有限的人力搬去哪裡？
+    先在心裡留個答案，第五章你會親自做這個決策。
+  </div>
+
+  <p style="margin-top:20px;">數據透露的方向：佔營收 55% 的<strong>母嬰＋日常雜貨</strong>是起家根本，但已進入低成長的成熟期；
+  <strong>在地精選＋D2C</strong>與<strong>生鮮・照護・社區服務</strong>雖然佔比小，卻是「高成長＋高毛利」的明日之星；
+  而<strong>量販代購</strong>負成長、毛利率僅 3%，是「資源放錯地方」的警訊。
+  更重要的是——這些新品類共同勾勒出一個新角色：<strong>從「賣便宜貨的平台」變成「幫社區把關生活品質的選物管家」</strong>。</p>
+</section>
+
+<!-- ============================ CH4 杜拉克工具箱 ============================ -->
+<section id="ch4">
+  <span class="kicker">第四章</span>
+  <h2 class="sec-title">杜拉克工具箱：三件診斷神器</h2>
+  <p class="sec-lead">彼得・杜拉克（1909–2005）被稱為「現代管理學之父」。
+  面對童人知的困境，他的三件思考工具正好派上用場。</p>
+
+  <!-- 工具一：事業理論 -->
+  <h3 style="margin-top:30px; font-size:21px;">🧭 工具一：事業理論（The Theory of the Business）</h3>
+  <p>杜拉克在《巨變時代的管理》提出：任何持續成功的事業，都建立在三組<strong>假設</strong>上——
+  對<strong>環境</strong>的假設（我們靠什麼獲得報酬？）、對<strong>使命</strong>的假設（我們想成就什麼？）、
+  對<strong>核心能力</strong>的假設（我們必須在哪裡保持卓越？）。
+  這三組假設必須：符合現實、彼此吻合、全員理解、不斷檢驗。
+  <strong>環境變了、假設沒跟著變，就是事業理論失效的警訊。</strong></p>
+  <p>還記得第一章的「成功方程式」嗎？點擊下方卡片，揭曉每一項假設的診斷結果：</p>
+
+  <div class="theory-grid">
+    <button class="theory-card rise" data-theory>
+      <span class="tc-tag">假設 ①</span>
+      <h4>🌏 環境假設</h4>
+      <p class="was">原本相信：在地消費者最在乎「便宜」和「離家近」；電商在最後一哩路的人情味比不上我們。</p>
+      <div class="verdict">
+        <div class="v-head">❌ 診斷：已經失準！</div>
+        顧客開始用「時間成本」衡量便利——超市一小時到貨改寫了遊戲規則。「線上便宜＋到店取貨」的組合優勢被明顯削弱。<strong>三項假設中，環境假設最先崩掉。</strong>
+      </div>
+      <div class="tap">👆 點我看診斷結果</div>
+    </button>
+    <button class="theory-card rise" data-theory>
+      <span class="tc-tag">假設 ②</span>
+      <h4>🎯 使命假設</h4>
+      <p class="was">原本相信：用集體議價的低價，幫在地家庭省錢，就是我們存在的意義。</p>
+      <div class="verdict">
+        <div class="v-head">🔧 診斷：部分成立，需要重構</div>
+        「服務在地家庭」這個核心仍然成立；但只靠「低價」已撐不起未來。使命需要升級為——<strong>「以社群信任，為在地家庭把關生活品質」</strong>。
+      </div>
+      <div class="tap">👆 點我看診斷結果</div>
+    </button>
+    <button class="theory-card rise" data-theory>
+      <span class="tc-tag">假設 ③</span>
+      <h4>💪 核心能力假設</h4>
+      <p class="was">原本相信：社群信任＋團購主的在地關係＋「人工接單、品項求全」的營運循環，是我們的強項。</p>
+      <div class="verdict">
+        <div class="v-head">⚙️ 診斷：部分有效，重心要轉移</div>
+        社群信任與在地關係依然是別人抄不走的資產；但人工接單、代購理貨已變成<strong>負擔</strong>。能力重心應從「營運勞動」轉向「<strong>選品判斷與社群經營</strong>」。
+      </div>
+      <div class="tap">👆 點我看診斷結果</div>
+    </button>
+  </div>
+
+  <div class="card prop-card rise" style="border-top:5px solid var(--accent);">
+    <span class="pc-no">📌 命題一｜事業理論失效</span>
+    <h4>危機不是「模式全壞了」，而是「假設不再彼此吻合」</h4>
+    <p>童人知的危機並非商業模式完全失效，而是<strong>環境假設率先失準</strong>：當顧客購買的重點由低價轉向時間、便利與自由，「線上便宜、到店取貨」的原有優勢即被重新定義，使命與核心能力假設也必須跟著重新校準。</p>
+  </div>
+
+  <!-- 工具二：關鍵五問 -->
+  <h3 style="margin-top:44px; font-size:21px;">❓ 工具二：關鍵五問（The Five Most Important Questions）</h3>
+  <p>五個看似簡單、卻最難誠實回答的問題。它們有順序：從使命出發，經過顧客與價值，回到成果與計畫。
+  <strong>每一步先自己想一想，再點「看童人知的答案」。</strong></p>
+
+  <div class="stepper">
+    <div class="step-dots" id="stepDots" role="tablist" aria-label="五問步驟"></div>
+    <div class="card step-card" id="stepCard"></div>
+  </div>
+
+  <!-- 工具三：計畫性放棄 -->
+  <h3 style="margin-top:44px; font-size:21px;">✂️ 工具三：計畫性放棄（Planned Abandonment）</h3>
+  <div class="think-box rise" style="margin-top:14px;">
+    <span class="tb-label">🪄 杜拉克的魔法問句</span><br>
+    <strong>「如果今天還沒有投入這件事，以我現在知道的一切——我還會投入嗎？」</strong><br>
+    答案若是「不會」，就該<strong>有紀律地退出</strong>，把資源轉去更有潛力的地方。
+    放棄不是承認失敗，而是釋放公司最稀缺的資源：<strong>注意力與人力</strong>。
+  </div>
+  <p>對童人知來說，轉型的第一步不是「加新品」，而是「放棄昨日」。<strong>點擊卡片</strong>，看看每個「昨日」該轉向哪個「明日」：</p>
+
+  <div class="flip-grid">
+    <button class="flip rise" aria-label="放棄項目一，點擊翻面">
+      <div class="flip-inner">
+        <div class="flip-face flip-front"><div class="emoji">🏷️</div><h4>放棄的昨日 ①</h4><p>跟大賣場正面比價、毫無差異化的<span class="term" tabindex="0" data-tip="紅海：競爭者眾多、只能靠削價競爭的市場。相對詞是「藍海」——尚未被開發、競爭少的市場。">紅海</span>商品。</p><div class="flip-hint">👆 翻面看「轉向的明日」</div></div>
+        <div class="flip-face flip-back"><h4>➡️ 轉向的明日</h4><p>具在地稀缺性、有故事有差異的<strong>在地選品</strong>——別人抄不走的貨。</p><div class="flip-hint">👆 點我翻回去</div></div>
+      </div>
+    </button>
+    <button class="flip rise" aria-label="放棄項目二，點擊翻面">
+      <div class="flip-inner">
+        <div class="flip-face flip-front"><div class="emoji">✍️</div><h4>放棄的昨日 ②</h4><p>高度依賴人工的接單、對帳流程——團購主的時間被重複性雜務吃光。</p><div class="flip-hint">👆 翻面看「轉向的明日」</div></div>
+        <div class="flip-face flip-back"><h4>➡️ 轉向的明日</h4><p>用<strong>數位工具簡化的標準流程</strong>，把人力釋放到顧客關係與社群經營。</p><div class="flip-hint">👆 點我翻回去</div></div>
+      </div>
+    </button>
+    <button class="flip rise" aria-label="放棄項目三，點擊翻面">
+      <div class="flip-inner">
+        <div class="flip-face flip-front"><div class="emoji">💸</div><h4>放棄的昨日 ③</h4><p>售後成本高、忠誠度低、只比價格的極端敏感客群。</p><div class="flip-hint">👆 翻面看「轉向的明日」</div></div>
+        <div class="flip-face flip-back"><h4>➡️ 轉向的明日</h4><p>重視<strong>食品安全、服務體驗與社群認同</strong>的客群——建立「專業選品」的定位。</p><div class="flip-hint">👆 點我翻回去</div></div>
+      </div>
+    </button>
+    <button class="flip rise" aria-label="放棄項目四，點擊翻面">
+      <div class="flip-inner">
+        <div class="flip-face flip-front"><div class="emoji">📦</div><h4>放棄的昨日 ④</h4><p>只當「取貨點」的店面空間——功能和超商、電商取貨點高度重疊。</p><div class="flip-hint">👆 翻面看「轉向的明日」</div></div>
+        <div class="flip-face flip-back"><h4>➡️ 轉向的明日</h4><p>兼具<strong>社群互動功能</strong>的據點——這正是「社區信任中心」的雛形。</p><div class="flip-hint">👆 點我翻回去</div></div>
+      </div>
+    </button>
+  </div>
+
+  <div class="prop-grid">
+    <div class="card prop-card rise" style="border-top:5px solid var(--accent);">
+      <span class="pc-no">📌 命題二｜非顧客盲視</span>
+      <h4>不買你東西的人，最早告訴你市場變了</h4>
+      <p>成長瓶頸不只來自會員流失，更來自對非顧客的忽視。不進店、不下單、不加社群的人，往往最能揭示市場變化的早期訊號。</p>
+    </div>
+    <div class="card prop-card rise" style="border-top:5px solid var(--accent);">
+      <span class="pc-no">📌 命題三｜計畫性放棄</span>
+      <h4>轉型的關鍵是「不做什麼」</h4>
+      <p>關鍵不在增加品項，而在有紀律地放棄低毛利、低差異、高耗能的商品與流程——唯有釋放注意力與人力，資源才可能轉向在地選品、社群經營與高價值服務。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CH5 你來當顧問 ============================ -->
+<section id="ch5">
+  <span class="kicker">第五章・動手做</span>
+  <h2 class="sec-title">你來當顧問：四類生意，怎麼配資源？</h2>
+  <p class="sec-lead">管理顧問界有個經典輔助工具——<span class="term" tabindex="0" data-tip="波士頓顧問公司（Boston Consulting Group）1970年提出的「成長／佔有率矩陣」，把業務分成明星、金牛、瘦狗、問題兒童四類，輔助資源配置決策。">BCG 矩陣</span>：
+  用「成長率」和「市占率」把生意分成四種動物——
+  🐄 <strong>金牛</strong>（低成長、高佔有：穩穩擠奶，別再加碼）、
+  ⭐ <strong>明星</strong>（高成長、高佔有：全力培育）、
+  🐕 <strong>瘦狗</strong>（低成長、低佔有：優先檢討放棄）、
+  ❓ <strong>問題兒童</strong>（高成長、低佔有：審慎試投）。</p>
+  <p>現在輪到你了。根據第三章的體檢數據，<strong>幫四類生意各選一個策略</strong>，再按「看診斷結果」對答案。
+  （提醒：個案沒有真實市占率資料，這裡是「借用 BCG 邏輯」的教學演練；最終判準仍是杜拉克的使命、顧客與成果。）</p>
+
+  <div class="consult-grid" id="consultGrid"></div>
+  <div class="consult-actions">
+    <button class="reveal-btn" id="consultCheck" disabled>先為每一類選好策略 ⬆️</button>
+  </div>
+  <div class="consult-result" id="consultResult"></div>
+
+  <h3 style="margin-top:44px; font-size:21px;">🏪 最後的抉擇：40 個據點是什麼？</h3>
+  <p>所有診斷最後匯聚成一個問題——那 40 間實體店面，到底該扮演什麼角色？</p>
+  <div class="versus">
+    <div class="card lose rise">
+      <h4>📦 繼續當「取貨倉庫」</h4>
+      <ul>
+        <li>功能與超商、電商取貨點<strong>高度重疊</strong></li>
+        <li>比即時性，比不過一小時到貨的超市</li>
+        <li>比價格，比不過量販會員店</li>
+        <li>隨時可能被取代 → 據點成為<strong>負擔</strong></li>
+      </ul>
+    </div>
+    <div class="card win rise">
+      <h4>🤝 轉型「社區信任中心」</h4>
+      <ul>
+        <li>承載<strong>信任與選品</strong>：可信賴的推薦、取貨時的社交連結</li>
+        <li>在地連結是大型通路<strong>難以複製</strong>的</li>
+        <li>團購主「彈性參與、被鄰里需要」的價值得以延續</li>
+        <li>據點成為<span class="term" tabindex="0" data-tip="護城河：像城堡外的河一樣，讓競爭者難以攻進來的持久優勢，例如品牌、信任、網絡效應。">護城河</span> 🏰</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card prop-card rise" style="border-top:5px solid var(--accent);">
+    <span class="pc-no">📌 命題四｜社區信任中心</span>
+    <h4>40 個據點，是護城河或負擔的分水嶺</h4>
+    <p>若持續把據點視為取貨倉庫，將難以因應超商與電商的競爭；若能重新定位為社區信任中心，則有機會建立大型通路難以複製的在地護城河。</p>
+  </div>
+</section>
+
+<!-- ============================ CH6 結論 ============================ -->
+<section id="ch6">
+  <span class="kicker">第六章</span>
+  <h2 class="sec-title">把整個故事串起來</h2>
+  <p class="sec-lead">童人知的杜拉克式轉型診斷，可以整理成一條路徑：</p>
+
+  <div class="path-flow" aria-label="轉型診斷流程圖">
+    <div class="path-node rise"><div class="pn-step">STEP 1</div><h5>🌏 環境變化</h5><p>「便利」的定義由低價、就近，轉向時間與自由</p></div>
+    <div class="path-arrow">➜</div>
+    <div class="path-node rise"><div class="pn-step">STEP 2</div><h5>🧭 事業理論失配</h5><p>環境假設率先失準，三假設不再彼此吻合</p></div>
+    <div class="path-arrow">➜</div>
+    <div class="path-node rise"><div class="pn-step">STEP 3</div><h5>👻 非顧客訊號</h5><p>從「不選我們的人」身上讀出市場質變</p></div>
+    <div class="path-arrow">➜</div>
+    <div class="path-node rise"><div class="pn-step">STEP 4</div><h5>✂️ 計畫性放棄</h5><p>放棄低毛利商品、人工流程，釋放注意力</p></div>
+    <div class="path-arrow">➜</div>
+    <div class="path-node rise"><div class="pn-step">STEP 5</div><h5>🔁 資源重新配置</h5><p>人力轉向在地選品、社群經營、高價值服務</p></div>
+    <div class="path-arrow">➜</div>
+    <div class="path-node rise"><div class="pn-step">STEP 6</div><h5>🏪 據點重新定位</h5><p>從取貨倉庫，變成社區信任中心</p></div>
+  </div>
+
+  <div class="card rise" style="margin-top:20px;">
+    <h4 style="font-size:17px;">🎓 四點結論（白話版）</h4>
+    <p style="font-size:15px;">
+      <strong>① 危機來自「假設過期」，不只是「對手變強」。</strong>定期檢查事業理論的內部一致性，比追著個別對手跑更根本。<br><br>
+      <strong>② 非顧客是市場質變的早期警報器。</strong>持續追問「誰不選我們、為什麼」，才不會反應太慢。<br><br>
+      <strong>③ 計畫性放棄是一種紀律，不是認輸。</strong>BCG 等工具能指出方向，但最終判準仍是：使命是否被支持、顧客價值是否被創造、成果是否符合使命。<br><br>
+      <strong>④ 據點的定位決定未來。</strong>杜拉克說「企業的目的在於創造顧客」——願不願意放棄昨日、以非顧客為鏡、把注意力投注在信任與選品，是轉型成敗的關鍵。
+    </p>
+  </div>
+
+  <div class="card discussion rise" style="margin-top:20px;">
+    <h4 style="font-size:17px;">💬 延伸討論（試著用在你的生活裡）</h4>
+    <ol>
+      <li>找一家你家附近「生意變差」的店，用<strong>事業理論</strong>診斷：它對環境、使命、核心能力的三個假設，哪一個過期了？</li>
+      <li>訪問一位「從來不去某家店消費」的同學或家人，記錄理由——你捕捉到什麼<strong>非顧客訊號</strong>？</li>
+      <li>用杜拉克的魔法問句檢視自己：「如果今天還沒開始，以我現在知道的一切，我還會投入嗎？」你會<strong>計畫性放棄</strong>哪一項習慣或活動？</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================ QUIZ ============================ -->
+<section id="quiz">
+  <span class="kicker">課後挑戰</span>
+  <h2 class="sec-title">小測驗：你抓到重點了嗎？</h2>
+  <p class="sec-lead">8 題選擇題，答完立即看解析。試試看能拿幾分！</p>
+  <div id="quizWrap" style="margin-top:20px;"></div>
+  <div class="card quiz-score" id="quizScore">
+    <div class="score-num" id="scoreNum"></div>
+    <p id="scoreMsg"></p>
+    <button id="quizReset">🔄 再挑戰一次</button>
+  </div>
+</section>
+
+</main>
+
+<div class="tooltip" id="tooltip" role="status"></div>
+
+<footer>
+  <div class="foot-inner">
+    <p><strong>📚 內容出處</strong>：本網站改編自研究型管理個案〈從取貨倉庫到社區信任中心——童人知團購疫後轉型的杜拉克式研究型個案〉（林瓊香、黄國津、許勝緯），為教學目的重新編寫為適合高中生的互動教材。</p>
+    <p><strong>⚠️ 重要聲明</strong>：文中部分營運數據（含各品類營收佔比、成長率與毛利率）為<strong>教學化設計資料</strong>，僅供管理判斷與課堂討論之用，不作為個案企業真實績效之推論依據；個案人物均為化名。</p>
+    <p><strong>📖 主要參考</strong>：Drucker, P. F.《巨變時代的管理》（1995）；Drucker, P. F. <em>The Five Most Important Questions</em>（2008）；Henderson, B. D., <em>The Product Portfolio</em>, BCG（1970）；經濟部統計處零售業營業額統計（2026）。</p>
+  </div>
+</footer>
+
+<script>
+/* ================= 資料 ================= */
+const CATS = [
+  { key: 'A', name: '母嬰用品＋日常雜貨', full: '母嬰用品（核心起家品項）、社區日常零食、生活雜貨（垃圾袋等）', share: 55, growth: 2, margin: 15, color: 'var(--series-1)', bcg: '🐄 金牛（現金牛）', strategy: 0, why: '低成長（+2%）但佔營收 55%、毛利中等——是穩定的現金來源。正確策略是「維持現金流，不再加碼」，讓它安穩擠奶就好。' },
+  { key: 'B', name: '在地精選＋自研D2C品牌', full: '精選在地小農產品、自研D2C品牌、高單價機能性美妝', share: 15, growth: 25, margin: 35, color: 'var(--series-2)', bcg: '⭐ 明星', strategy: 1, why: '高成長（+25%）、高毛利（35%）——這是未來的主力。正確策略是「集中資源培育」，把從別處省下的人力投進來。' },
+  { key: 'C', name: '量販／品牌代購、3C周邊', full: '量販與品牌代購／3C周邊', share: 20, growth: -5, margin: 3, color: 'var(--series-3)', bcg: '🐕 瘦狗', strategy: 2, why: '負成長（−5%）、毛利率僅 3%，又超級耗人力——典型的資源錯置。正確策略是「優先檢討、計畫性放棄」。' },
+  { key: 'D', name: '生鮮・照護・社區服務', full: '生鮮低溫配送、銀髮族照護輔具、數位化社區服務', share: 10, growth: 40, margin: 50, color: 'var(--series-4)', bcg: '❓ 問題兒童', strategy: 3, why: '成長率（+40%）與毛利率（50%）都極高，但佔比還小、前景未定。正確策略是「審慎地選擇性投入」，小步試水溫。' },
+];
+const STRATEGIES = ['🐄 維持現金流，不再加碼', '⭐ 集中資源培育', '🐕 優先檢討、計畫性放棄', '❓ 審慎地選擇性投入'];
+
+/* ================= 主題切換 ================= */
+const themeBtn = document.getElementById('themeBtn');
+themeBtn.addEventListener('click', () => {
+  const root = document.documentElement;
+  const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+  const cur = root.dataset.theme || (dark ? 'dark' : 'light');
+  root.dataset.theme = cur === 'dark' ? 'light' : 'dark';
+});
+
+/* ================= 進度條 & 導覽 highlight ================= */
+const progress = document.getElementById('progress');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = h.scrollTop / (h.scrollHeight - h.clientHeight) * 100;
+  progress.style.width = pct + '%';
+}, { passive: true });
+
+const tocLinks = [...document.querySelectorAll('nav.toc a')];
+const secObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+document.querySelectorAll('main > section').forEach(s => secObserver.observe(s));
+
+/* ================= 進場動畫 ================= */
+const riseObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); riseObserver.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.rise').forEach(el => riseObserver.observe(el));
+
+/* ================= 名詞tooltip（手機點按） ================= */
+document.querySelectorAll('.term').forEach(t => {
+  t.addEventListener('click', e => {
+    e.stopPropagation();
+    const was = t.classList.contains('open');
+    document.querySelectorAll('.term.open').forEach(o => o.classList.remove('open'));
+    if (!was) t.classList.add('open');
+  });
+});
+document.addEventListener('click', () => document.querySelectorAll('.term.open').forEach(o => o.classList.remove('open')));
+
+/* ================= 翻牌卡 ================= */
+document.querySelectorAll('.flip').forEach(f => {
+  f.addEventListener('click', e => {
+    if (e.target.closest('.term')) return;
+    f.classList.toggle('flipped');
+  });
+});
+
+/* ================= Tabs ================= */
+const tabBtns = [...document.querySelectorAll('[role="tab"]')];
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    tabBtns.forEach(b => {
+      b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+      document.getElementById(b.getAttribute('aria-controls')).hidden = b !== btn;
+    });
+  });
+});
+
+/* ================= 共用 tooltip ================= */
+const tooltip = document.getElementById('tooltip');
+function showTip(html, x, y) {
+  tooltip.innerHTML = html;
+  tooltip.classList.add('show');
+  moveTip(x, y);
+}
+function moveTip(x, y) {
+  const w = tooltip.offsetWidth, hgt = tooltip.offsetHeight;
+  let left = x + 14, top = y - hgt - 10;
+  if (left + w > innerWidth - 8) left = x - w - 14;
+  if (left < 8) left = 8;
+  if (top < 8) top = y + 18;
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+function hideTip() { tooltip.classList.remove('show'); }
+function tipHtml(c) {
+  return `<div class="t-title">${c.name}</div>${c.full}<br>營收佔比 <b>${c.share}%</b>｜年成長 <b>${c.growth > 0 ? '+' : ''}${c.growth}%</b>｜毛利率 <b>${c.margin}%</b>`;
+}
+function bindTip(el, cat) {
+  el.addEventListener('mouseenter', e => showTip(tipHtml(cat), e.clientX, e.clientY));
+  el.addEventListener('mousemove', e => moveTip(e.clientX, e.clientY));
+  el.addEventListener('mouseleave', hideTip);
+  el.addEventListener('focus', () => {
+    const r = el.getBoundingClientRect();
+    showTip(tipHtml(cat), r.left + r.width / 2, r.top);
+  });
+  el.addEventListener('blur', hideTip);
+}
+
+/* ================= 圖例 ================= */
+document.getElementById('catLegend').innerHTML = CATS.map(c =>
+  `<span class="key"><span class="sw" style="background:${c.color}"></span>${c.name}</span>`).join('');
+
+/* ================= 長條圖 ================= */
+const barchart = document.getElementById('barchart');
+CATS.forEach(c => {
+  const row = document.createElement('div');
+  row.className = 'bar-row';
+  row.tabIndex = 0;
+  row.innerHTML = `
+    <div class="bar-name"><span class="sw" style="background:${c.color}"></span>${c.name}</div>
+    <div class="bar-track">
+      <div class="bar-fill" style="background:${c.color}; width:0%" data-w="${c.share / 60 * 100}"></div>
+      <span class="bar-val">${c.share}%</span>
+    </div>`;
+  bindTip(row, c);
+  barchart.appendChild(row);
+});
+const barObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.bar-fill').forEach(b => b.style.width = b.dataset.w + '%');
+      barObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+barObserver.observe(barchart);
+
+/* ================= 資料表格 ================= */
+const rowsHtml = CATS.map(c =>
+  `<tr><td>${c.full}</td><td>${c.share}%</td><td>${c.growth > 0 ? '+' : ''}${c.growth}%</td><td>${c.margin}%</td></tr>`).join('');
+document.getElementById('dataTableBody').innerHTML = rowsHtml;
+document.getElementById('dataTableBody2').innerHTML = rowsHtml;
+
+/* ================= 散布圖（SVG） ================= */
+(function buildScatter() {
+  const W = 680, H = 460, mL = 52, mR = 26, mT = 24, mB = 46;
+  const xMin = -10, xMax = 45, yMin = 0, yMax = 55;
+  const px = v => mL + (v - xMin) / (xMax - xMin) * (W - mL - mR);
+  const py = v => H - mB - (v - yMin) / (yMax - yMin) * (H - mT - mB);
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('class', 'chart-svg');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', '散布圖：各品類的年度成長率與毛利率，泡泡大小代表營收佔比。詳細數值見下方表格。');
+
+  function el(tag, attrs, text) {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  // 網格與刻度
+  for (let gx = -10; gx <= 40; gx += 10) {
+    svg.appendChild(el('line', { x1: px(gx), y1: mT, x2: px(gx), y2: H - mB, stroke: 'var(--grid)', 'stroke-width': 1 }));
+    svg.appendChild(el('text', { x: px(gx), y: H - mB + 20, 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--muted)' }, gx + '%'));
+  }
+  for (let gy = 0; gy <= 50; gy += 10) {
+    svg.appendChild(el('line', { x1: mL, y1: py(gy), x2: W - mR, y2: py(gy), stroke: 'var(--grid)', 'stroke-width': 1 }));
+    svg.appendChild(el('text', { x: mL - 8, y: py(gy) + 4, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--muted)' }, gy + '%'));
+  }
+  // 象限參考線（成長 10%、毛利 25%）
+  svg.appendChild(el('line', { x1: px(10), y1: mT, x2: px(10), y2: H - mB, stroke: 'var(--baseline)', 'stroke-width': 1 }));
+  svg.appendChild(el('line', { x1: mL, y1: py(25), x2: W - mR, y2: py(25), stroke: 'var(--baseline)', 'stroke-width': 1 }));
+  // 象限標籤
+  svg.appendChild(el('text', { x: W - mR - 6, y: mT + 16, 'text-anchor': 'end', 'font-size': 12.5, 'font-weight': 700, fill: 'var(--muted)' }, '成長高・毛利高 ↗ 未來主力'));
+  svg.appendChild(el('text', { x: mL + 6, y: py(25) + 18, 'font-size': 12.5, 'font-weight': 700, fill: 'var(--muted)' }, '↙ 成長低・毛利低：檢討對象'));
+  // 軸線與軸標題
+  svg.appendChild(el('line', { x1: mL, y1: H - mB, x2: W - mR, y2: H - mB, stroke: 'var(--baseline)', 'stroke-width': 1 }));
+  svg.appendChild(el('line', { x1: mL, y1: mT, x2: mL, y2: H - mB, stroke: 'var(--baseline)', 'stroke-width': 1 }));
+  svg.appendChild(el('text', { x: W - mR, y: H - 8, 'text-anchor': 'end', 'font-size': 12.5, fill: 'var(--ink-2)' }, '年度成長率 →'));
+  svg.appendChild(el('text', { x: mL - 40, y: mT - 8, 'font-size': 12.5, fill: 'var(--ink-2)' }, '毛利率 ↑'));
+
+  // 泡泡（畫記 + 直接標籤 + 放大 hit target）
+  const labelPos = { A: [14, 5], B: [16, 5], C: [18, 3], D: [-14, 5] };
+  const labelAnchor = { A: 'start', B: 'start', C: 'start', D: 'end' };
+  CATS.forEach(c => {
+    const cx = px(c.growth), cy = py(c.margin);
+    const r = 3.4 * Math.sqrt(c.share);
+    const g = el('g', { tabindex: 0, role: 'img', 'aria-label': `${c.name}：營收佔比${c.share}%、成長率${c.growth}%、毛利率${c.margin}%` });
+    g.style.cursor = 'pointer';
+    g.appendChild(el('circle', { cx, cy, r, fill: c.color, stroke: 'var(--surface)', 'stroke-width': 2 }));
+    g.appendChild(el('circle', { cx, cy, r: Math.max(r + 12, 24), fill: 'transparent' }));
+    g.appendChild(el('text', { x: cx + (labelPos[c.key][0] >= 0 ? r + labelPos[c.key][0] - 8 : -r + labelPos[c.key][0] + 8), y: cy + labelPos[c.key][1], 'font-size': 13, 'font-weight': 700, fill: 'var(--ink)', 'text-anchor': labelAnchor[c.key] }, c.name));
+    bindTip(g, c);
+    svg.appendChild(g);
+  });
+  document.getElementById('scatter').appendChild(svg);
+})();
+
+/* ================= 事業理論卡 ================= */
+document.querySelectorAll('[data-theory]').forEach(card => {
+  card.addEventListener('click', () => card.classList.add('revealed'));
+});
+
+/* ================= 關鍵五問 stepper ================= */
+const FIVE_Q = [
+  { q: '第一問：我們的使命是什麼？', plain: '白話：我們到底為了什麼而存在？', think: '如果你是童總，你會怎麼用一句話說明「童人知」存在的理由？', ans: '使命需要升級：由「供應低價日用品」重構為——<strong>「以社群信任，為在地家庭把關生活品質」</strong>。省錢仍重要，但已不足以指引未來。' },
+  { q: '第二問：誰是我們的顧客？', plain: '白話：我們在服務誰？還有誰「不是」我們的顧客？', think: '想想你家巷口的早餐店——誰從來不去買？為什麼？', ans: '除了既有會員與團購主，必須把<strong>非顧客</strong>納入視野——新大樓住戶、覺得不順路的學生……並持續追問：<strong>他們為什麼不選我們？</strong>不問這一題，「顧客」的定義就不完整。' },
+  { q: '第三問：顧客認知的價值為何？', plain: '白話：顧客掏錢買的，到底是什麼？', think: '你上次「多花錢買方便」是什麼時候？買的其實是什麼？', ans: '價值的重心正從「價格」轉向<strong>「可信賴的推薦、取貨便利與社交連結」</strong>。那句「多花一點錢，買的是時間」正是最好的線索。' },
+  { q: '第四問：我們的成果是什麼？', plain: '白話：怎樣才算「做得好」？用什麼衡量？', think: '如果只看營收和訂單數，可能會漏掉什麼重要的事？', ans: '只看營收與單量會誤判。應納入<strong>會員忠誠、社區滲透、非會員購買</strong>等更能反映使命達成的指標。' },
+  { q: '第五問：我們的計畫是什麼？', plain: '白話：接下來，要把力氣花在哪裡？', think: '該放掉什麼，才能空出手來做新的事？', ans: '重點不是預測未來，而是<strong>「為了在未來取得成果，現在就重新配置資源」</strong>——把人力從重複的營運勞動，轉向社群經營與選品。這一問，直接通往「計畫性放棄」。' },
+];
+let stepIdx = 0;
+const stepDots = document.getElementById('stepDots');
+const stepCard = document.getElementById('stepCard');
+FIVE_Q.forEach((_, i) => {
+  const b = document.createElement('button');
+  b.textContent = i + 1;
+  b.setAttribute('aria-label', '第' + (i + 1) + '問');
+  b.addEventListener('click', () => { stepIdx = i; renderStep(); });
+  stepDots.appendChild(b);
+});
+function renderStep() {
+  [...stepDots.children].forEach((b, i) => b.setAttribute('aria-current', i === stepIdx ? 'true' : 'false'));
+  const s = FIVE_Q[stepIdx];
+  stepCard.innerHTML = `
+    <div class="q-big">${s.q}</div>
+    <div class="q-plain">${s.plain}</div>
+    <div class="think-box" style="margin-top:14px;"><span class="tb-label">🤔 先想一想</span><br>${s.think}</div>
+    <div class="reveal-area">
+      <button class="reveal-btn" id="revealBtn">💡 看童人知的答案</button>
+      <div class="reveal-content" id="revealContent" hidden>${s.ans}</div>
+    </div>
+    <div class="step-nav">
+      <button id="stepPrev" ${stepIdx === 0 ? 'disabled' : ''}>← 上一問</button>
+      <button id="stepNext" ${stepIdx === FIVE_Q.length - 1 ? 'disabled' : ''}>下一問 →</button>
+    </div>`;
+  stepCard.querySelector('#revealBtn').addEventListener('click', e => {
+    stepCard.querySelector('#revealContent').hidden = false;
+    e.target.style.display = 'none';
+  });
+  stepCard.querySelector('#stepPrev').addEventListener('click', () => { stepIdx--; renderStep(); });
+  stepCard.querySelector('#stepNext').addEventListener('click', () => { stepIdx++; renderStep(); });
+}
+renderStep();
+
+/* ================= 你來當顧問 ================= */
+const consultGrid = document.getElementById('consultGrid');
+const consultCheck = document.getElementById('consultCheck');
+const consultResult = document.getElementById('consultResult');
+const picks = {};
+CATS.forEach(c => {
+  const card = document.createElement('div');
+  card.className = 'card consult-card';
+  card.style.borderTopColor = c.color;
+  card.innerHTML = `
+    <h4 style="font-size:16px;">${c.name}</h4>
+    <div class="cc-stats">
+      <span>營收佔比<b>${c.share}%</b></span>
+      <span>年成長<b>${c.growth > 0 ? '+' : ''}${c.growth}%</b></span>
+      <span>毛利率<b>${c.margin}%</b></span>
+    </div>
+    <div class="strategy-opts">${STRATEGIES.map((s, i) => `<button data-cat="${c.key}" data-s="${i}" aria-pressed="false">${s}</button>`).join('')}</div>
+    <div class="consult-verdict" id="verdict-${c.key}"></div>`;
+  consultGrid.appendChild(card);
+});
+consultGrid.addEventListener('click', e => {
+  const btn = e.target.closest('button[data-cat]');
+  if (!btn || consultCheck.dataset.done) return;
+  const cat = btn.dataset.cat;
+  picks[cat] = +btn.dataset.s;
+  consultGrid.querySelectorAll(`button[data-cat="${cat}"]`).forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+  if (Object.keys(picks).length === CATS.length) {
+    consultCheck.disabled = false;
+    consultCheck.textContent = '🔍 看診斷結果';
+  }
+});
+consultCheck.addEventListener('click', () => {
+  if (consultCheck.dataset.done) { // 重玩
+    delete consultCheck.dataset.done;
+    Object.keys(picks).forEach(k => delete picks[k]);
+    consultGrid.querySelectorAll('button[data-cat]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    consultGrid.querySelectorAll('.consult-verdict').forEach(v => { v.className = 'consult-verdict'; v.innerHTML = ''; });
+    consultResult.textContent = '';
+    consultCheck.disabled = true;
+    consultCheck.textContent = '先為每一類選好策略 ⬆️';
+    return;
+  }
+  let score = 0;
+  CATS.forEach(c => {
+    const ok = picks[c.key] === c.strategy;
+    if (ok) score++;
+    const v = document.getElementById('verdict-' + c.key);
+    v.className = 'consult-verdict show ' + (ok ? 'ok' : 'no');
+    v.innerHTML = `${ok ? '✅ 答對了！' : '❌ 再想想——'}這一類是 <strong>${c.bcg}</strong>。<br>${c.why}`;
+  });
+  consultResult.textContent = `你答對了 ${score} / 4 題${score === 4 ? '，完美！你已經有顧問的眼光了 🎉' : score >= 2 ? '，不錯喔！看看解析再想一次 💪' : '，沒關係，看完解析你就懂了 📖'}`;
+  consultCheck.dataset.done = '1';
+  consultCheck.textContent = '🔄 重新演練一次';
+});
+
+/* ================= 小測驗 ================= */
+const QUIZ = [
+  { q: '顧客說「多花一點錢，買的是時間，買的是自由」，這句話最能反映哪一項假設出了問題？', opts: ['環境假設', '使命假設', '核心能力假設', '財務假設'], a: 0, expl: '這句話顯示顧客衡量「便利」的標準從價格與距離變成時間與自由——這是「環境假設」失準的訊號，也是三項假設中最先崩掉的一項。' },
+  { q: '下列哪一種人是「童人知」的「非顧客」？', opts: ['每週固定下單的老會員', '新大樓裡從未進店、也沒加入社團的住戶', '負責開團的團購主', '供應商品的小農'], a: 1, expl: '非顧客是市場上「沒有向你購買的人」。新大樓住戶不進店、不下單、不加社群——他們正是最該被理解的一群。' },
+  { q: '「計畫性放棄」的關鍵判準問句是？', opts: ['這項業務現在賺錢嗎？', '如果今天還沒投入，以現在知道的一切，我還會投入嗎？', '競爭對手有沒有在做？', '顧客會不會抱怨？'], a: 1, expl: '杜拉克的魔法問句：「若今日尚未投入，以現有資訊是否仍會投入？」答案若為否，就該有紀律地退出。' },
+  { q: '依個案的「類 BCG」分析，哪個品類是「瘦狗」、屬於優先檢討放棄的對象？', opts: ['母嬰用品與日常雜貨', '在地精選與自研D2C品牌', '量販與品牌代購／3C周邊', '生鮮低溫與銀髮照護'], a: 2, expl: '量販代購負成長（−5%）、毛利率僅 3%，又極耗人力——低成長、低佔有的「瘦狗」，是計畫性放棄的優先檢討對象。' },
+  { q: '杜拉克「事業理論」的三項假設，不包含下列何者？', opts: ['環境假設', '使命假設', '核心能力假設', '價格假設'], a: 3, expl: '事業理論的三項假設是：環境（因何獲得報酬）、使命（欲成就什麼）、核心能力（須在何處卓越）。「價格」只是策略的一部分，不是假設本身。' },
+  { q: '個案建議「童人知」的 40 個實體據點應該從「取貨倉庫」轉型為？', opts: ['大型物流中心', '社區信任中心', '無人商店', '量販門市'], a: 1, expl: '只當取貨倉庫，功能會和超商、電商取貨點重疊而被取代；轉型為承載信任與選品的「社區信任中心」，才能建立難以複製的在地護城河。' },
+  { q: '為什麼杜拉克認為「非顧客」特別重要？', opts: ['因為非顧客人數少、比較好研究', '因為市場質變的早期訊號，常先出現在非顧客身上', '因為非顧客將來一定會變成顧客', '因為既有顧客不重要'], a: 1, expl: '產業質變的早期訊號往往不是先出現在既有顧客身上，而是浮現於數量更多的非顧客之中——他們是市場變化的早期警報器。' },
+  { q: '「計畫性放棄」最主要想釋放的資源是？', opts: ['店面空間', '注意力與人力', '庫存商品', '廣告預算'], a: 1, expl: '計畫性放棄的意義在於釋放組織最稀缺的資源——注意力與人力。唯有放下低價值的重複事務，才能把資源投向選品與社群經營。' },
+];
+const quizWrap = document.getElementById('quizWrap');
+let answered = 0, quizScore = 0;
+function buildQuiz() {
+  answered = 0; quizScore = 0;
+  quizWrap.innerHTML = '';
+  document.getElementById('quizScore').classList.remove('show');
+  QUIZ.forEach((item, qi) => {
+    const div = document.createElement('div');
+    div.className = 'card quiz-item rise in';
+    div.innerHTML = `
+      <span class="q-no">第 ${qi + 1} 題／共 ${QUIZ.length} 題</span>
+      <h4>${item.q}</h4>
+      <div class="quiz-opts">${item.opts.map((o, oi) => `<button data-oi="${oi}">${'ABCD'[oi]}. ${o}</button>`).join('')}</div>
+      <div class="quiz-expl"></div>`;
+    div.querySelector('.quiz-opts').addEventListener('click', e => {
+      const btn = e.target.closest('button');
+      if (!btn || btn.disabled) return;
+      const oi = +btn.dataset.oi;
+      const btns = div.querySelectorAll('.quiz-opts button');
+      btns.forEach(b => b.disabled = true);
+      btns[item.a].classList.add('correct');
+      btns[item.a].textContent = '✓ ' + btns[item.a].textContent;
+      const ok = oi === item.a;
+      if (!ok) { btn.classList.add('wrong'); btn.textContent = '✗ ' + btn.textContent; }
+      else quizScore++;
+      const expl = div.querySelector('.quiz-expl');
+      expl.innerHTML = `<strong>${ok ? '✅ 答對了！' : '❌ 正解是 ' + 'ABCD'[item.a] + '。'}</strong> ${item.expl}`;
+      expl.classList.add('show');
+      if (++answered === QUIZ.length) showScore();
+    });
+    quizWrap.appendChild(div);
+  });
+}
+function showScore() {
+  const box = document.getElementById('quizScore');
+  document.getElementById('scoreNum').textContent = `${quizScore} / ${QUIZ.length}`;
+  const msg = quizScore === 8 ? '🏆 滿分！你已經完全掌握杜拉克的診斷工具，可以去當童總的顧問了！'
+    : quizScore >= 6 ? '🎉 很棒！核心概念都抓到了，回頭看看答錯的解析會更完整。'
+    : quizScore >= 4 ? '💪 及格了！建議回到第四章「杜拉克工具箱」複習一下再挑戰。'
+    : '📖 沒關係，個案分析本來就不容易——從第一章再走一遍，你一定會進步！';
+  document.getElementById('scoreMsg').textContent = msg;
+  box.classList.add('show');
+  box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+document.getElementById('quizReset').addEventListener('click', () => {
+  buildQuiz();
+  document.getElementById('quiz').scrollIntoView({ behavior: 'smooth' });
+});
+buildQuiz();
+</script>
+</body>
+</html>
